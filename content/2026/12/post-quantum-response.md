@@ -65,4 +65,4 @@ Some items on the list are not ours to change, or not changeable today:
 
 ## Takeaways
 
-The advisory's advice is good advice for anyone, national security or not: inventory your cryptography, look at what it actually negotiates, and prioritize. For us, the most useful outcome was not a new algorithm: it was finally fixing the gap we had kept postponing. If you run infrastructure, the cheapest first step is to check what your own services negotiate on the wire.
+The advisory's advice is good advice for anyone, national security or not: inventory your cryptography, look at what it actually negotiates, and prioritize. For us, the most useful outcome was not a new algorithm: it was finally fixing the gap we had kept postponing.
