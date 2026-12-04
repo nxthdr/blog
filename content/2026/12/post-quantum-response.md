@@ -10,7 +10,7 @@ tags:
 - infrastructure
 ---
 
-The NSA [published an advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) urging operators of national security systems to "immediately accelerate" their move to post-quantum cryptography. nxthdr is not a national security system, but one sentence in the release caught our attention: frontier AI companies had disclosed to the US government "recent discoveries that impact the security of some cryptographic systems currently in use". So the threat is no longer only a future quantum computer, and the release does not say which systems are affected. We took the advice literally and spent a day on the three steps it recommends: inventory, assess, triage. The most important thing we found was not a quantum problem at all.
+The NSA [published an advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) urging operators of national security systems to "immediately accelerate" their move to post-quantum cryptography, warning that some cryptographic systems in use today are already affected, without saying which. nxthdr is not a national security system, but the advice applies to anyone running infrastructure, so we followed it and spent a day on the three steps it recommends: inventory, assess, triage. The most important thing we found was not a quantum problem at all.
 
 <!--more-->
 
