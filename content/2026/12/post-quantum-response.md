@@ -58,7 +58,7 @@ Redpanda ships with OpenSSL 3.5, and our agent images are built on Debian trixie
 
 Some items on the list are not ours to change, or not changeable today:
 
-- **Signatures.** Let's Encrypt does not issue post-quantum certificates yet, and OpenSSH has no post-quantum host keys. We will move when the ecosystem does. In the meantime, a broken signature only allows impersonation of live connections, not decryption of recorded traffic.
+- **Signatures.** Let's Encrypt does not issue post-quantum certificates yet. OpenSSH added a hybrid post-quantum host key type (`ssh-mldsa44-ed25519`) in [10.6](https://www.openssh.org/releasenotes.html), released in October, but our servers run their distribution's OpenSSH (9.2 to 10.0), and stable releases do not pick up new upstream versions. We will switch host keys as our hosts move to releases that ship it. In the meantime, a broken signature only allows impersonation of live connections, not decryption of recorded traffic.
 - **Firmware and hardware roots of trust**, the advisory's main focus, belong to our hosting providers and hardware vendors. Our part is keeping systems updated.
 - **One external service** our gateways depend on only supports TLS 1.2 with classical key exchange. Only its operator can change that, and the credentials we send there can be rotated.
 - **Strict CNSA 2.0** asks for ML-KEM-1024, while the hybrids deployed everywhere use ML-KEM-768. CNSA 2.0 is only mandatory for national security systems, so we treat it as a direction rather than a requirement.
