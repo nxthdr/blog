@@ -10,7 +10,7 @@ tags:
 - season
 ---
 
-In the [winter update](/blog/2026/03/winter-update/) we brought both the probing and peering platforms to alpha. The most important milestone this spring, though, has nothing to do with code: the project now covers its own running costs. On the technical side, the season's recurring theme was **closing the feedback loop**: not just *can you run an experiment*, but *can you see what happened, trust the result, and act on it*.
+In the [winter update](/2026/03/winter-update/) we brought both the probing and peering platforms to alpha. The most important milestone this spring, though, has nothing to do with code: the project now covers its own running costs. On the technical side, the season's recurring theme was **closing the feedback loop**: not just *can you run an experiment*, but *can you see what happened, trust the result, and act on it*.
 
 <!--more-->
 
