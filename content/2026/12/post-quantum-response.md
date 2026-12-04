@@ -63,14 +63,6 @@ Some items on the list are not ours to change, or not changeable today:
 - **One external service** our gateways depend on only supports TLS 1.2 with classical key exchange. Only its operator can change that, and the credentials we send there can be rotated.
 - **Strict CNSA 2.0** asks for ML-KEM-1024, while the hybrids deployed everywhere use ML-KEM-768. CNSA 2.0 is only mandatory for national security systems, so we treat it as a direction rather than a requirement.
 
-## Things you find when you look
-
-As in our [summer update](/blog/2026/09/summer-update/), looking closely surfaced problems unrelated to the original question. The startup script that recreates Redpanda's access rules had been failing at every restart for a long time: a tool parsed an IPv6 address wrong, and the existing rules only survived because they had been created long before. A routine dependency update had also left our local Terraform setup out of sync, which blocked our config rendering. None of these were security holes, but each would have bitten us at a bad moment.
-
-## Assisted operations
-
-As in the previous seasons, this work was done with Claude in the loop: reading the advisory, building the inventory, testing endpoints, writing the changes, and running the deployments. Every production change went through a dry run first, and was gated on an explicit go-ahead. The tooling actually stopped one deployment until we confirmed it, which is how it should be. The canary-first rollout and the verification after each step (connections per port on the broker, replies per agent in ClickHouse) are habits we want to keep for every change, not just security ones.
-
 ## Takeaways
 
 The advisory's advice is good advice for anyone, national security or not: inventory your cryptography, look at what it actually negotiates, and prioritize. For us the biggest risk was not a weak algorithm but a missing one. If you run infrastructure, the cheapest first step is to check what your own services negotiate on the wire.
