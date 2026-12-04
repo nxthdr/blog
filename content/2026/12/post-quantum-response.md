@@ -40,8 +40,6 @@ WireGuard's protocol is fixed: there is no post-quantum handshake to switch on. 
 
 We generated one key per tunnel, stored it in our Ansible Vault, and deployed both ends together. The tunnel came back immediately, and the BGP session riding on it reestablished in about 50 seconds.
 
-While doing this we found that our WireGuard deployment playbook had been broken all along: its copy step referenced a field that does not exist, so it failed before deploying anything. Nobody had noticed because we rarely touch the tunnels. It is fixed now.
-
 ## The real finding: our probing pipeline was in cleartext
 
 Our probing agents run on Vultr and talk to our [Redpanda](https://redpanda.com/) (Kafka) broker in Amsterdam: they receive the probes users submit, and send back millions of replies an hour. While tracing which traffic crossed which tunnel, we found that this traffic crossed neither. The agents reached the broker directly over the public internet, with `SASL_PLAINTEXT`. The password was protected by the SCRAM challenge, but the probes and their results crossed the internet in cleartext.
@@ -67,7 +65,7 @@ Some items on the list are not ours to change, or not changeable today:
 
 ## Things you find when you look
 
-As in our [summer update](/blog/2026/09/summer-update/), looking closely surfaced problems unrelated to the original question. Besides the WireGuard playbook, the startup script that recreates Redpanda's access rules had been failing at every restart for a long time: a tool parsed an IPv6 address wrong, and the existing rules only survived because they had been created long before. A routine dependency update had also left our local Terraform setup out of sync, which blocked our config rendering. None of these were security holes, but each would have bitten us at a bad moment.
+As in our [summer update](/blog/2026/09/summer-update/), looking closely surfaced problems unrelated to the original question. The startup script that recreates Redpanda's access rules had been failing at every restart for a long time: a tool parsed an IPv6 address wrong, and the existing rules only survived because they had been created long before. A routine dependency update had also left our local Terraform setup out of sync, which blocked our config rendering. None of these were security holes, but each would have bitten us at a bad moment.
 
 ## Assisted operations
 
