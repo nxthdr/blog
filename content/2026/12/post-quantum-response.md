@@ -24,7 +24,7 @@ It helps to separate two uses of public-key cryptography, because they fail diff
 
 The good news is that hybrid key exchange, which combines a classical algorithm with a post-quantum one such as ML-KEM, covers both threats at once: an attacker has to break both halves. If either the quantum or the classical half holds, the session stays private.
 
-## Step 1: inventory
+## Inventory
 
 We listed everything on the platform that uses cryptography, and checked what each component actually negotiates on the wire rather than what its documentation promises.
 
