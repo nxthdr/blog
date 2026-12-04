@@ -10,7 +10,7 @@ tags:
 - infrastructure
 ---
 
-The NSA [published an advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) urging operators of national security systems to "immediately accelerate" their move to post-quantum cryptography, warning that some cryptographic systems in use today are already affected, without saying which. nxthdr is not a national security system, but the advice applies to anyone running infrastructure, so we followed the three steps it recommends: inventory, assess, triage. The most important thing we found was not a quantum problem at all.
+The NSA [published an advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) urging operators of national security systems to "immediately accelerate" their move to post-quantum cryptography, warning that some cryptographic systems in use today are already affected, without saying which. nxthdr is not a national security system, but the advice applies to anyone running infrastructure, so we followed the three steps it recommends: inventory, assess, triage. It was also the push we needed to close a gap we had known about for a long time.
 
 <!--more-->
 
@@ -32,7 +32,7 @@ We listed everything on the platform that uses cryptography, and checked what ea
 - **HTTPS** was fine too. Our websites sit behind [Caddy](https://caddyserver.com/), which negotiates `X25519MLKEM768` by default.
 - **Our Rust services** needed a closer look. Most use [rustls](https://github.com/rustls/rustls), which only offers ML-KEM with the aws-lc-rs backend, and some of our crates pulled in both backends. Reading the dependency trees and the library sources settled it: the gateways actually use OpenSSL 3.6 through reqwest, which leads with the hybrid group, and the [Saimiris](https://github.com/nxthdr/saimiris) agent offers it too. We confirmed each one with `openssl s_client` against the real endpoints.
 - **WireGuard**, which carries our routing traffic between Amsterdam and Frankfurt, uses Curve25519 only. No post-quantum component at all.
-- **Kafka** was the surprise, and gets its own section below.
+- **Kafka** was a gap we already knew about, and gets its own section below.
 
 ## WireGuard: preshared keys
 
@@ -40,11 +40,11 @@ WireGuard's protocol is fixed: there is no post-quantum handshake to switch on. 
 
 We generated one key per tunnel, stored it in our Ansible Vault, and deployed both ends together. The tunnel came back immediately, and the BGP session riding on it reestablished in about 50 seconds.
 
-## The real finding: our probing pipeline was in cleartext
+## Finally encrypting our probing pipeline
 
-Our probing agents run on Vultr and talk to our [Redpanda](https://redpanda.com/) (Kafka) broker in Amsterdam: they receive the probes users submit, and send back millions of replies an hour. While tracing which traffic crossed which tunnel, we found that this traffic crossed neither. The agents reached the broker directly over the public internet, with `SASL_PLAINTEXT`. The password was protected by the SCRAM challenge, but the probes and their results crossed the internet in cleartext.
+Our probing agents run on Vultr and talk to our [Redpanda](https://redpanda.com/) (Kafka) broker in Amsterdam: they receive the probes users submit, and send back millions of replies an hour. We knew this traffic was not encrypted: the agents reached the broker directly over the public internet, with `SASL_PLAINTEXT`. The password was protected by the SCRAM challenge, but the probes and their results crossed the internet in cleartext. Fixing it was always on our list, just never at the top of it.
 
-No post-quantum upgrade matters for a connection that is not encrypted in the first place. This became our priority.
+No post-quantum upgrade matters for a connection that is not encrypted in the first place, so the advisory was the right moment to finally take the swing.
 
 The fix had a few parts:
 
@@ -65,4 +65,4 @@ Some items on the list are not ours to change, or not changeable today:
 
 ## Takeaways
 
-The advisory's advice is good advice for anyone, national security or not: inventory your cryptography, look at what it actually negotiates, and prioritize. For us the biggest risk was not a weak algorithm but a missing one. If you run infrastructure, the cheapest first step is to check what your own services negotiate on the wire.
+The advisory's advice is good advice for anyone, national security or not: inventory your cryptography, look at what it actually negotiates, and prioritize. For us, the most useful outcome was not a new algorithm: it was finally fixing the gap we had kept postponing. If you run infrastructure, the cheapest first step is to check what your own services negotiate on the wire.
