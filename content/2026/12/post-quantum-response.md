@@ -10,7 +10,7 @@ tags:
 - infrastructure
 ---
 
-The NSA [published an advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) urging operators of national security systems to "immediately accelerate" their move to post-quantum cryptography, warning that some cryptographic systems in use today are already affected, without saying which. nxthdr is not a national security system, but the advice applies to anyone running infrastructure, so we followed it and spent a day on the three steps it recommends: inventory, assess, triage. The most important thing we found was not a quantum problem at all.
+The NSA [published an advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) urging operators of national security systems to "immediately accelerate" their move to post-quantum cryptography, warning that some cryptographic systems in use today are already affected, without saying which. nxthdr is not a national security system, but the advice applies to anyone running infrastructure, so we followed the three steps it recommends: inventory, assess, triage. The most important thing we found was not a quantum problem at all.
 
 <!--more-->
 
@@ -46,7 +46,7 @@ While doing this we found that our WireGuard deployment playbook had been broken
 
 Our probing agents run on Vultr and talk to our [Redpanda](https://redpanda.com/) (Kafka) broker in Amsterdam: they receive the probes users submit, and send back millions of replies an hour. While tracing which traffic crossed which tunnel, we found that this traffic crossed neither. The agents reached the broker directly over the public internet, with `SASL_PLAINTEXT`. The password was protected by the SCRAM challenge, but the probes and their results crossed the internet in cleartext.
 
-No post-quantum upgrade matters for a connection that is not encrypted in the first place. This became the priority of the day.
+No post-quantum upgrade matters for a connection that is not encrypted in the first place. This became our priority.
 
 The fix had a few parts:
 
