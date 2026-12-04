@@ -17,4 +17,5 @@ Guidance for Claude Code when working in the nxthdr blog (Hugo site).
 ## Local preview
 
 - `hugo server`. There is no theme: templates live in `layouts/` and styles in `assets/css/main.css`.
-- Local URLs drop the production `/blog` prefix, e.g. `http://localhost:1313/2026/06/spring-update/`.
+- The blog is served at the root of `https://blog.nxthdr.dev/`, locally and in production alike, e.g. `http://localhost:1313/2026/06/spring-update/`.
+- **Internal links must not start with `/blog/`**: write `/2026/06/spring-update/`. A `/blog/...` link 404s in production (`nxthdr.dev/blog/...` is not the blog either).

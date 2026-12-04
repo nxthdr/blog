@@ -16,7 +16,7 @@ tags:
 
 ## What is caracat?
 
-caracat (always in lowercase) is a Rust port of [caracal](https://github.com/dioptra-io/caracal), the high-speed stateless prober developed within the [Dioptra](https://dioptra.io) team (we talked about their work in [an earlier post](/blog/2025/06/dioptra-presentation/)). It sends ICMP and UDP probes at high rates, matches the replies, and works with both IPv4 and IPv6. The crate also ships example binaries, including a simple `traceroute` and an implementation of [yarrp](https://github.com/cmand/yarrp).
+caracat (always in lowercase) is a Rust port of [caracal](https://github.com/dioptra-io/caracal), the high-speed stateless prober developed within the [Dioptra](https://dioptra.io) team (we talked about their work in [an earlier post](/2025/06/dioptra-presentation/)). It sends ICMP and UDP probes at high rates, matches the replies, and works with both IPv4 and IPv6. The crate also ships example binaries, including a simple `traceroute` and an implementation of [yarrp](https://github.com/cmand/yarrp).
 
 caracat started in 2023, with the goal of getting a saner build system than the C++ version to make the project easier to maintain. [Saimiris](https://github.com/nxthdr/saimiris) agents use caracat to send the probes our users submit, and [prowl](https://github.com/nxthdr/prowl) generates probes in the caracat format. In other words, every probe sent from the nxthdr platform goes through caracat.
 

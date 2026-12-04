@@ -10,7 +10,7 @@ tags:
 - season
 ---
 
-In the [spring update](/blog/2026/06/spring-update/) we closed the feedback loop on both peering and probing. We will be upfront: this summer was quiet. There were no new user-facing features. Almost all of the work went into platform maintenance, making sure the infrastructure is solid enough for the experiments that have started this fall. It is not the most exciting kind of work, but it is the kind that decides whether those experiments produce data we can trust.
+In the [spring update](/2026/06/spring-update/) we closed the feedback loop on both peering and probing. We will be upfront: this summer was quiet. There were no new user-facing features. Almost all of the work went into platform maintenance, making sure the infrastructure is solid enough for the experiments that have started this fall. It is not the most exciting kind of work, but it is the kind that decides whether those experiments produce data we can trust.
 
 <!--more-->
 

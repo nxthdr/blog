@@ -10,7 +10,7 @@ tags:
 - season
 ---
 
-Welcome to the spring update for **nxthdr**. As mentioned in the [winter update](/blog/2025/03/winter-update/), I'm continuing with quarterly posts to share progress. This season has seen a lot of foundational work across the board, focusing on improving our software components, enhancing observability, and streamlining infrastructure.
+Welcome to the spring update for **nxthdr**. As mentioned in the [winter update](/2025/03/winter-update/), I'm continuing with quarterly posts to share progress. This season has seen a lot of foundational work across the board, focusing on improving our software components, enhancing observability, and streamlining infrastructure.
 
 <!--more-->
 
