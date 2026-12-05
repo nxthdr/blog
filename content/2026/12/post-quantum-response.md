@@ -54,15 +54,30 @@ The fix had a few parts:
 
 Redpanda ships with OpenSSL 3.5, and our agent images are built on Debian trixie, which also uses OpenSSL 3.5. So the new connections did not just get encrypted: they negotiate TLS 1.3 with `X25519MLKEM768`, a hybrid post-quantum key exchange. The probing pipeline went from no encryption to post-quantum encryption in one step.
 
+## Then we upgraded every server
+
+The inventory made one thing clear: most of what was left was a matter of versions. Four of our nine servers still ran older releases, three routers on Debian 12 and our core server on Ubuntu 24.04 LTS. Their SSH was post-quantum through sntrup761, but they could not get the new host keys, and their system OpenSSL (3.0) had no ML-KEM at all. So instead of listing them as "will switch later", we upgraded them: the three routers to Debian 13, and the core server, which runs most of the platform, to Ubuntu 26.04 LTS, whose OpenSSL 3.5 and OpenSSH 10.2 ship ML-KEM by default.
+
+We checked the result on the wire again, from outside, on every server:
+
+| | When this post was first published | Now |
+|---|---|---|
+| SSH key exchange | ML-KEM on 5 servers, sntrup761 on 4 | `mlkem768x25519` on all 9 |
+| Post-quantum SSH host key (`ssh-mldsa44-ed25519`) | 4 servers | 8 of 9 |
+| System OpenSSL with ML-KEM and ML-DSA | 5 servers (3.5) | all 9 (3.5) |
+| HTTPS and Kafka | `X25519MLKEM768` | `X25519MLKEM768` |
+
+Every server now uses the same standardized key exchange, ML-KEM, rather than two different post-quantum schemes, and every tool on every host (package downloads, scripts, anything linked against the system OpenSSL) can negotiate it too. The one server without the post-quantum host key is the core: Ubuntu 26.04 ships OpenSSH 10.2, and the host key type needs 10.6. No Ubuntu release ships 10.6 yet (26.10 has 10.5, and 10.6 is only in the development series), and a [backport to 26.04](https://bugs.launchpad.net/ubuntu/+source/openssh/+bug/2181621) has been requested but not done. Since we stay on LTS releases, the core will likely get it with the next LTS unless that backport lands. Its key exchange is post-quantum like everywhere else.
+
 ## What we cannot fix (yet)
 
 Some items on the list are not ours to change, or not changeable today:
 
-- **Signatures.** Let's Encrypt does not issue post-quantum certificates yet. OpenSSH added a hybrid post-quantum host key type (`ssh-mldsa44-ed25519`) in [10.6](https://www.openssh.org/releasenotes.html), released in October. Our Debian 13 servers now run 10.6 from Debian's backports and offer that key next to the classical ones. The others run OpenSSH 9.2 to 9.6, with no backport available, so they will switch when they move to a release that ships it. In the meantime, a broken signature only allows impersonation of live connections, not decryption of recorded traffic.
+- **Signatures.** Let's Encrypt does not issue post-quantum certificates yet. OpenSSH added a hybrid post-quantum host key type (`ssh-mldsa44-ed25519`) in [10.6](https://www.openssh.org/releasenotes.html), released in October. All our Debian servers now run 10.6 from Debian's backports and offer that key next to the classical ones. Our core server is the exception until an Ubuntu LTS ships 10.6 (see above). In the meantime, a broken signature only allows impersonation of live connections, not decryption of recorded traffic.
 - **Firmware and hardware roots of trust**, the advisory's main focus, belong to our hosting providers and hardware vendors. Our part is keeping systems updated.
 - **One external service** our gateways depend on only supports TLS 1.2 with classical key exchange. Only its operator can change that, and the credentials we send there can be rotated.
 - **Strict CNSA 2.0** asks for ML-KEM-1024, while the hybrids deployed everywhere use ML-KEM-768. CNSA 2.0 is only mandatory for national security systems, so we treat it as a direction rather than a requirement.
 
 ## Takeaways
 
-The advisory's advice is good advice for anyone, national security or not: inventory your cryptography, look at what it actually negotiates, and prioritize. For us, the most useful outcome was not a new algorithm: it was finally fixing the gap we had kept postponing.
+The advisory's advice is good advice for anyone, national security or not: inventory your cryptography, look at what it actually negotiates, and prioritize. For us, the most useful outcome was not a new algorithm: it was finally fixing the gap we had kept postponing. The second lesson is that most post-quantum progress comes from simply staying current: the algorithms are already in today's releases, and the biggest step we took was upgrading the servers that were behind.
