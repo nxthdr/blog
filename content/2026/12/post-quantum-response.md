@@ -67,7 +67,7 @@ We checked the result on the wire again, from outside, on every server:
 | System OpenSSL with ML-KEM and ML-DSA | 5 servers (3.5) | all 9 (3.5) |
 | HTTPS and Kafka | `X25519MLKEM768` | `X25519MLKEM768` |
 
-Every server now uses the same standardized key exchange, ML-KEM, rather than two different post-quantum schemes, and every tool on every host (package downloads, scripts, anything linked against the system OpenSSL) can negotiate it too. The one server without the post-quantum host key is the core: Ubuntu 26.04 ships OpenSSH 10.2, and the host key type needs 10.6. No Ubuntu release ships 10.6 yet (26.10 has 10.5, and 10.6 is only in the development series), and since we stay on LTS releases, the core will likely get it with the next LTS unless it is backported. Its key exchange is post-quantum like everywhere else.
+Every server now uses the same standardized key exchange, ML-KEM, rather than two different post-quantum schemes, and every tool on every host (package downloads, scripts, anything linked against the system OpenSSL) can negotiate it too. The one server without the post-quantum host key is the core: Ubuntu 26.04 ships OpenSSH 10.2, and the host key type needs 10.6. No Ubuntu release ships 10.6 yet (26.10 has 10.5, and 10.6 is only in the development series), and a [backport to 26.04](https://bugs.launchpad.net/ubuntu/+source/openssh/+bug/2181621) has been requested but not done. Since we stay on LTS releases, the core will likely get it with the next LTS unless that backport lands. Its key exchange is post-quantum like everywhere else.
 
 ## What we cannot fix (yet)
 
